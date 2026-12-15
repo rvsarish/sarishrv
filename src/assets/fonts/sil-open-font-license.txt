@@ -1,0 +1,14 @@
+The fonts in this directory (DM Mono, Instrument Serif, Manrope) are
+self-hosted copies served from Google Fonts, each licensed under the
+SIL Open Font License, Version 1.1.
+
+Licenses:
+- DM Mono: https://fonts.google.com/specimen/DM+Mono/about
+- Instrument Serif: https://fonts.google.com/specimen/Instrument+Serif/about
+- Manrope: https://fonts.google.com/specimen/Manrope/about
+
+Full license text: https://openfontlicense.org
+
+The OFL permits bundling, redistribution, and modification of these files,
+provided the reserved font names are respected. The woff2 files here are
+byte-identical unmodified copies.

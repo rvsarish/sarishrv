@@ -1,0 +1,158 @@
+/* Footer sign-off: one curated engineering quote, picked at random on every
+   visit, above the existing utility bar. This layer only adds the quote band
+   and polishes the return arrow; the bar itself keeps its legacy rules from
+   global.css. */
+
+/* Deterministic section-end target focus should not leave a focus ring. */
+.page:focus {
+  outline: none;
+}
+
+.footer-signoff {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+/* Use a decorative left border instead of a background so the band stays as
+   quiet as the rest of the page. */
+.footer-quote {
+  width: min(720px, calc(100% - 10vw));
+  margin: 0 auto;
+  padding: 70px 0 56px;
+}
+
+.footer-quote blockquote {
+  position: relative;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.9vw, 40px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+  /* The line arrives at random, so balance it rather than leaving a lone word
+     stranded on the last line. */
+  text-wrap: balance;
+  /* A short fade keeps the fresh quote from feeling like a jump cut when the
+     page is reloaded, without drawing attention away from the words. */
+  animation: footer-quote-in 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes footer-quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-quote-glyph {
+  position: absolute;
+  top: 0.12em;
+  left: -0.62em;
+  font-size: 1.5em;
+  font-style: normal;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+.footer-quote figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.footer-quote figcaption::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* The bar owns the top border; do not double the rule at the join. */
+.footer-signoff .site-footer {
+  border-top: 0;
+}
+
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.back-top svg {
+  transform: rotate(-90deg);
+  transition: transform 200ms ease;
+}
+
+.back-top:hover svg,
+.back-top:focus-visible svg {
+  transform: rotate(-90deg) translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-quote blockquote {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-quote {
+    width: calc(100% - 48px);
+    padding: 58px 0 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-quote {
+    width: calc(100% - 36px);
+    padding: 48px 0 34px;
+  }
+
+  .footer-quote-glyph {
+    position: static;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 48px;
+    line-height: 0.5;
+  }
+
+  .footer-quote blockquote {
+    font-size: 25px;
+  }
+
+  .footer-quote figcaption {
+    margin-top: 22px;
+    font-size: 8px;
+  }
+}
+
+/* The quote is the sign-off content, so keep it on the printed sheet while the
+   interactive back-to-top control is already dropped by global print rules. */
+@media print {
+  .footer-quote {
+    padding: 18px 0 12px;
+  }
+
+  .footer-quote blockquote {
+    animation: none;
+  }
+
+  .footer-signoff {
+    break-inside: avoid;
+  }
+}

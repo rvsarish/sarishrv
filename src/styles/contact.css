@@ -1,0 +1,24 @@
+/* Contact cards are sized by available space rather than array position,
+   so adding, removing, or reordering contact methods leaves a balanced grid. */
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-card {
+  flex: 0 1 calc((100% - 28px) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .contact-card {
+    flex-basis: calc(50% - 7px);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-card {
+    flex-basis: 100%;
+  }
+}

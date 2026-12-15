@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.xyne*
+
+# Keep large source PDFs and ebooks out of the repository.
+*.pdf
+
